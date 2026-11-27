@@ -61,6 +61,9 @@ local function apply_gruber_darker_overrides()
     ['@lsp.typemod.property.declaration'] = { fg = white },
     ['@lsp.typemod.property.readonly'] = { fg = white },
     ['@lsp.typemod.property.defaultLibrary'] = { fg = white },
+
+    -- render-markdown inline code with no background
+    RenderMarkdownCodeInline = { bg = 'none' },
   }
   for group, settings in pairs(groups) do
     vim.api.nvim_set_hl(0, group, settings)

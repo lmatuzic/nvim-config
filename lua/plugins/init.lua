@@ -31,6 +31,13 @@ vim.api.nvim_create_autocmd('PackChanged', {
       vim.cmd 'TSUpdate'
       return
     end
+
+    if name == 'markdown-preview.nvim' then
+      -- Downloads the prebuilt preview app into the plugin's app/ directory
+      vim.cmd.packadd 'markdown-preview.nvim'
+      vim.fn['mkdp#util#install']()
+      return
+    end
   end,
 })
 
@@ -42,5 +49,6 @@ require 'plugins.lsp'
 require 'plugins.completion'
 require 'plugins.formatting'
 require 'plugins.treesitter'
+require 'plugins.markdown'
 require 'plugins.lazygit'
 require 'plugins.oil'
