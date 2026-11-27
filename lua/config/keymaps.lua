@@ -5,7 +5,7 @@ vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 vim.diagnostic.config {
   update_in_insert = false,
   severity_sort = true,
-  float = { border = padding_border, source = 'if_many' },
+  float = { border = padding_border, source = 'if_many', max_width = 100, max_height = 25 },
   underline = { severity = { min = vim.diagnostic.severity.WARN } },
   virtual_text = true, 
   virtual_lines = false, 
@@ -30,7 +30,7 @@ vim.keymap.set('n', 'K', function()
   if #vim.diagnostic.get(0, { lnum = lnum }) > 0 then
     vim.diagnostic.open_float { scope = 'cursor' }
   elseif #vim.lsp.get_clients { bufnr = 0 } > 0 then
-    vim.lsp.buf.hover { border = padding_border }
+    vim.lsp.buf.hover { border = padding_border, max_width = 100, max_height = 25 }
   else
     vim.notify('K: no diagnostics on this line and no LSP attached for this filetype', vim.log.levels.INFO)
   end

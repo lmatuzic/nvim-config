@@ -25,7 +25,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
       if #vim.diagnostic.get(event.buf, { lnum = lnum }) > 0 then
         vim.diagnostic.open_float { scope = 'cursor' }
       else
-        vim.lsp.buf.hover { border = padding_border }
+        vim.lsp.buf.hover { border = padding_border, max_width = 100, max_height = 25 }
       end
     end, 'Hover / [D]iagnostic popup')
 
