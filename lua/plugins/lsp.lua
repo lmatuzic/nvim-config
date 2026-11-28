@@ -75,6 +75,7 @@ local servers = {
       end
 
       local current_settings = client.config.settings --[[@as lspconfig.settings.lua_ls]]
+
       client.config.settings.Lua = vim.tbl_deep_extend('force', current_settings.Lua, {
         runtime = {
           version = 'LuaJIT',

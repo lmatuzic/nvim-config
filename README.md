@@ -51,10 +51,9 @@ First launch does everything automatically:
 
 Restart once after the first run finishes installing.
 
-## Optional
-
-- Install a [Nerd Font](https://www.nerdfonts.com/), set it as your terminal font,
-  then flip `vim.g.have_nerd_font = true` in `lua/config/options.lua` for icons
+Note: Mason installs binaries, but only LSP servers listed in the `servers` table
+in `lua/plugins/lsp.lua` actually attach. Tools you install via `:Mason` manually
+stay dormant until you add them there.
 
 ## Keymaps
 
